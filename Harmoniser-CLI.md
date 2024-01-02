@@ -1,4 +1,4 @@
-Harmoniser CLI is a command line tool than run a Ruby process through `bundle exec harmoniser`. This utility accepts the following options:
+Harmoniser CLI is a command line tool that runs a Ruby process through `bundle exec harmoniser`. This utility accepts the following options:
 
 ```sh
 bundle exec bin/harmoniser -h
@@ -11,8 +11,8 @@ harmoniser [options]
 -h, --help                       Show help
 ```
 
-The `environment` is automatically inferred from the environment variables `RAILS_ENV` or `RACK_ENV`, otherwise fallbacks to `production`. However you can specify your preferred value, for instance `development` or `test`.
+The `environment` is automatically inferred from the environment variables `RAILS_ENV` or `RACK_ENV`, otherwise it falls back to `production`. However you can specify your preferred value, for instance `development` or `test`.
 
-The `require` is by default pointing at `.`, which means that this option when configured under a Rails application, might be ignored. Since Ruby is not Rails only, you can certainly specify the location path of your Ruby file that will be used to load the classes including Harmoniser::Subscriber. In contrast, if a path to a directory is passed, Harmoniser assumes that `./config/environment.rb` lives within the folder passed as option.
+The `require` option defaults to . (current directory), which means that under a Rails application, this option might be ignored. Since Ruby is not limited to Rails, you can explicitly specify the path to your Ruby file. This file will be used to load classes, including Harmoniser::Subscriber. On the other hand, if a path to a directory is passed, Harmoniser assumes that ./config/environment.rb resides within the specified folder.
 
-The `verbose` option, when passed, sets the severity of Harmoniser logs to `debug` being able to see fine-grained details of things like RabbitMQ interactions happening or messages published into exchanges. By default, the verbosity is disabled to prevent your environment to be flooded with unnecessary logs.
+When the `verbose` option is passed, it sets the severity of Harmoniser logs to debug, allowing you to see fine-grained details of events such as RabbitMQ interactions. By default, verbosity is disabled to prevent your environment from being flooded with unnecessary logs.
