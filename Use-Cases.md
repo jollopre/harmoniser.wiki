@@ -1,5 +1,9 @@
 There are a variety of use cases that can be expressed through harmoniser:
 
+## Exclusive Consumer
+
+[TODO](https://www.rabbitmq.com/docs/consumers#exclusivity)
+
 ## Single Active Consumer
 
 A [Single Active Consumer](https://www.rabbitmq.com/docs/consumers#single-active-consumer) ensures that only one consumer processes messages from a queue at a time, with automatic failover to another registered consumer if the active one is cancelled or goes offline. This approach is beneficial when it's important that messages are delivered and processed in the exact order they arrive.
