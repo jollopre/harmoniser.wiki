@@ -37,3 +37,6 @@ In order to define a queue with a single consumer, it is necessary to specify **
 * Be aware that the active subscriber when configured with automatic acknowledgement (ack) will receive any published message and the messages delivered but not yet processed might be lost if the process finishes before processing them.
 * In the event of receiving a TERM or INT signal, harmoniser process will cancel the active subscriber, and a new one (if available) will be selected. If there are messages already delivered to the existing active subscriber but not yet processed, both subscribers may end up actively processing messages.
 
+## Reliable Consumer Delivery
+
+TODO
