@@ -1,0 +1,41 @@
+# Use Cases
+
+There are a variety of use cases that can be expressed through harmoniser:
+
+## Single Active Consumer
+
+A [Single Active Consumer](https://www.rabbitmq.com/docs/consumers#single-active-consumer) ensures that only one consumer processes messages from a queue at a time, with automatic failover to another registered consumer if the active one is cancelled or goes offline. This approach is beneficial when it's important that messages are delivered and processed in the exact order they arrive.
+
+```ruby
+Harmoniser.configure do |config|
+  # Configure the connection options for connection to RabbitMQ
+  config.connection_opts = {
+    host: "rabbitmq"
+  }
+  # Define a topology
+  config.define_topology do |topology|
+    topology.add_queue("a_queue", arguments: { "x-single-active-consumer": true })
+    topology.add_binding("an_exchange", "a_queue")
+
+    topology.declare
+  end
+end
+
+class Subscriber
+  include Harmoniser::Subscriber
+  harmoniser_subscriber queue_name: "a_queue"
+
+  class << self
+    def on_delivery(delivery_info, properties, payload)
+      Harmoniser.logger.info("Message processed: queue = `#{delivery_info.consumer.queue}`, consumer_tag = `#{delivery_info.consumer_tag}`, payload = `#{payload}`, class = `#{name}`")
+    end
+  end
+end
+```
+
+In order to define a queue with a single consumer, it is necessary to specify **x-single-active-consumer** as part of the **arguments** keyword. Then, add a subscriber pointing to that queue. To see this in action, spin up several harmoniser processes and notice that only one of the processes actually receives messages. Please take into account the following:
+
+* To process messages in the exact order they arrive, make sure no concurrency option is passed when starting a harmoniser process.
+* Be aware that the active subscriber when configured with automatic acknowledgement (ack) will receive any published message and the messages delivered but not yet processed might be lost if the process finishes before processing them.
+* In the event of receiving a TERM or INT signal, harmoniser process will cancel the active subscriber, and a new one (if available) will be selected. If there are messages already delivered to the existing active subscriber but not yet processed, both subscribers may end up actively processing messages.
+
