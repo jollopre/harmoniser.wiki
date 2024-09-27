@@ -1,5 +1,3 @@
-# Use Cases
-
 There are a variety of use cases that can be expressed through harmoniser:
 
 ## Single Active Consumer
@@ -27,7 +25,7 @@ class Subscriber
 
   class << self
     def on_delivery(delivery_info, properties, payload)
-      Harmoniser.logger.info("Message processed: queue = `#{delivery_info.consumer.queue}`, consumer_tag = `#{delivery_info.consumer_tag}`, payload = `#{payload}`, class = `#{name}`")
+      Harmoniser.logger.info("Message processed: queue = `#{delivery_info.consumer.queue}`, consumer_tag = `#{delivery_info.consumer_tag}`, payload = `#{payload}`")
     end
   end
 end
