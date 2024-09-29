@@ -5,18 +5,7 @@ There are a variety of use cases that can be expressed through harmoniser:
 A [Exclusive Consumer](https://www.rabbitmq.com/docs/consumers#exclusivity) ensures that only one consumer processes messages from a queue at a time. Attempting to register more than one to the same queue, will result in a channel error (e.g. `ACCESS_REFUSED - queue 'my_first_queue' in vhost '/' in exclusive use`). This can be easily set using harmoniser as follows:
 
 ```ruby
-Harmoniser.configure do |config|
-  config.connection_opts = {
-    host: "rabbitmq"
-  }
-  config.define_topology do |topology|
-    topology.add_queue("a_queue")
-    topology.add_binding("an_exchange", "a_queue")
-
-    topology.declare
-  end
-end
-
+# This code assumes that Harmoniser.configure is already setup
 class Subscriber
   include Harmoniser::Subscriber
   # Define the consumer property exclusive below
