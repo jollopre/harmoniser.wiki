@@ -60,4 +60,4 @@ To see this in action, spin up several harmoniser processes and notice that only
 
 ## Reliable Consumer Delivery
 
-TODO
+[TODO](https://github.com/ruby-amqp/bunny/blob/main/docs/guides/queues.md#message-acknowledgements)
